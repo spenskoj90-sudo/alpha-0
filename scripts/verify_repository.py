@@ -317,13 +317,13 @@ def check_versions(checks: Checks) -> None:
         web_package.get("scripts", {}).get("start") == "next start -H 0.0.0.0",
         "Web runtime binds Next to the external service interface explicitly",
     )
-    checks.require(web_package.get("dependencies", {}).get("next") == "16.4.2", "Web pins Next.js 16.4.2")
+    checks.require(web_package.get("dependencies", {}).get("next") == "16.4.6", "Web pins Next.js 16.4.6")
     checks.require(web_package.get("dependencies", {}).get("react") == "19.3.0", "Web pins React 19.3.0")
     checks.require(web_package.get("devDependencies", {}).get("typescript") == "6.0.3", "Web pins TypeScript 6.0.3")
     checks.require(web_package.get("devDependencies", {}).get("eslint") == "9.39.5", "Web uses Next-compatible ESLint 9.39.5")
     site_web_package = json.loads(read("site/package.json"))
     checks.require(site_web_package.get("engines", {}).get("node") == "24.x", "Public site declares Node 24 LTS")
-    checks.require(site_web_package.get("dependencies", {}).get("next") == "16.4.2", "Public site pins Next.js 16.4.2")
+    checks.require(site_web_package.get("dependencies", {}).get("next") == "16.4.6", "Public site pins Next.js 16.4.6")
     checks.require(site_web_package.get("dependencies", {}).get("react") == "19.3.0", "Public site pins React 19.3.0")
     checks.require(site_web_package.get("devDependencies", {}).get("typescript") == "6.0.3", "Public site pins TypeScript 6.0.3")
     checks.require("node:24.21.0-alpine3.24@sha256:" in read("web/Dockerfile"), "Web image pins Node 24.21.0 by digest")
@@ -485,13 +485,13 @@ def check_governance(checks: Checks) -> None:
     root_agents = read("AGENTS.md")
     checks.require(
         "**Status:** ACTIVE" in canonical
-        and "GPT-Controlled Engineering Orchestration OS" in canonical
+        and canonical.startswith("# SENTINEL — Engineering Orchestration OS\n")
         and "issue #377" in canonical,
         "GPT-controlled orchestration governance is canonical and transition-tracked",
     )
     checks.require(
-        "sole Owner-facing orchestrator and final integrator" in canonical,
-        "GPT remains the sole Owner-facing final integrator",
+        "sole technical coordinator and final integrator" in canonical,
+        "Owner-facing assistant remains sole technical coordinator and final integrator",
     )
     checks.require(
         "Use a secondary agent/service only when" in canonical
@@ -509,8 +509,8 @@ def check_governance(checks: Checks) -> None:
         "secondary-agent context excludes protected secrets and signing material",
     )
     checks.require(
-        "exact PR HEAD SHA" in canonical and "GPT may merge a PR into `main` only when" in canonical,
-        "canonical governance retains exact-SHA merge authority",
+        "After the required Owner integration decision" in canonical\n        and "exact PR HEAD SHA" in canonical\n        and "required checks are identified" in canonical\n        and "every required check completed successfully on that exact HEAD SHA" in canonical,
+        "canonical governance retains Owner-decision and exact-SHA merge authority",
     )
     checks.require(
         "ROUTE" in workflow and "Secondary agents cannot merge protected main" in workflow,

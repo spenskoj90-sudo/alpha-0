@@ -29,7 +29,7 @@ No agent or service may bypass these gates.
 
 ## 2. Owner-facing assistant role
 
-The Owner-facing assistant coordinates work and technical integration in the selected environment; this does not override the Owner integration decision or other applicable gates.
+The Owner-facing assistant is the sole technical coordinator and final integrator across Chat, Codex, and Work. The Owner integration decision and other applicable gates still apply.
 
 The Owner-facing assistant owns:
 - task decomposition and routing;

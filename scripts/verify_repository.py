@@ -509,7 +509,7 @@ def check_governance(checks: Checks) -> None:
         "secondary-agent context excludes protected secrets and signing material",
     )
     checks.require(
-        "After the required Owner integration decision" in canonical
+        "After the required Owner integration decision, the responsible assistant may merge a PR into `main` only when:" in canonical
         and "exact PR HEAD SHA" in canonical
         and "required checks are identified" in canonical
         and "every required check completed successfully on that exact HEAD SHA" in canonical,

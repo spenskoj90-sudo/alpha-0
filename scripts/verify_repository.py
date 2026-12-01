@@ -485,13 +485,13 @@ def check_governance(checks: Checks) -> None:
     root_agents = read("AGENTS.md")
     checks.require(
         "**Status:** ACTIVE" in canonical
-        and "GPT-Controlled Engineering Orchestration OS" in canonical
+        and canonical.startswith("# SENTINEL — Engineering Orchestration OS\n")
         and "issue #377" in canonical,
         "GPT-controlled orchestration governance is canonical and transition-tracked",
     )
     checks.require(
-        "sole Owner-facing orchestrator and final integrator" in canonical,
-        "GPT remains the sole Owner-facing final integrator",
+        "sole technical coordinator and final integrator" in canonical,
+        "Owner-facing assistant remains sole technical coordinator and final integrator",
     )
     checks.require(
         "Use a secondary agent/service only when" in canonical
@@ -509,8 +509,11 @@ def check_governance(checks: Checks) -> None:
         "secondary-agent context excludes protected secrets and signing material",
     )
     checks.require(
-        "exact PR HEAD SHA" in canonical and "GPT may merge a PR into `main` only when" in canonical,
-        "canonical governance retains exact-SHA merge authority",
+        "After the required Owner integration decision, the responsible assistant may merge a PR into `main` only when:" in canonical
+        and "exact PR HEAD SHA" in canonical
+        and "required checks are identified" in canonical
+        and "every required check completed successfully on that exact HEAD SHA" in canonical,
+        "canonical governance retains Owner-decision and exact-SHA merge authority",
     )
     checks.require(
         "ROUTE" in workflow and "Secondary agents cannot merge protected main" in workflow,

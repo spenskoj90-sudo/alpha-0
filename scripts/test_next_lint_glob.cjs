@@ -31,7 +31,7 @@ try {
     assert.ok(legacyMatch.makeRe('**/*.tsx').test('app/page.tsx'));
     assert.deepEqual(legacyMatch.braceExpand('page.{ts,tsx}'), ['page.ts','page.tsx']);
     const requireEstree = createRequire(requireSurface.resolve('@typescript-eslint/typescript-estree'));
-    assert.equal(requireEstree('minimatch/package.json').version, '11.0.1');
+    assert.equal(requireEstree('minimatch/package.json').version, '11.0.10');
     assert.equal(requireEstree('minimatch').minimatch('app/page.tsx', '**/*.tsx'), true);
     const lint = spawnSync(process.execPath, [
       path.join(path.dirname(requireSurface.resolve('eslint/package.json')), 'bin/eslint.js'),

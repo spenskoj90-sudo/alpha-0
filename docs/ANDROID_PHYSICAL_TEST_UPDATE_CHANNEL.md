@@ -244,7 +244,7 @@ exists. Do not try to recover, rotate or match the old ephemeral private key
 for this clean phone.
 
 The next physical-test APK may be the **first** installation of a new stable
-test-only signing lineage, *only after* the Owner/PROJECTS signing-custody
+test-only signing lineage, *only after* the Owner's signing-custody
 and independent encrypted recovery gates are satisfied. The approved
 first-install workflow inputs are:
 `previous_version_code=0`, `installed_signer_sha256=none`,

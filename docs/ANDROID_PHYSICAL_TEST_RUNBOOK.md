@@ -35,7 +35,7 @@ The stable-update ZIP must contain:
 the old `com.alpha0.app.physicaltest` vCode `100000893` installation was
 uninstalled. The lost ephemeral signing lineage is therefore historical on
 that device, **not an update prerequisite for a fresh install**. The next
-physical-test installation is permitted only after PROJECTS/Owner confirms
+physical-test installation is permitted only after the Owner confirms
 one durable test-only signing key, independent encrypted recovery and verified
 certificate pin. Use `previous_version_code=0`,
 `installed_signer_sha256=none`, `new_identity_approved=true` **only** after

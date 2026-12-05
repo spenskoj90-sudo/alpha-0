@@ -19,7 +19,7 @@ The workflow runs after **every push to protected `main`** and on manual dispatc
 
 The workflow does not automatically delete merged PR heads. Before any authorized deletion, independently revalidate the live ref and applicable PR or ancestry evidence; preserve protected refs and stop on any ambiguity or changed ref.
 
-The historical 2026-09-25 cleanup remains preserved as evidence: Branch Hygiene job `108131226210` reported `BRANCH_HYGIENE deleted=40 already_absent=0`. Later work created new short-lived branches, which are reconciled below. Once a listed ref is absent, later runs report it as already absent and never recreate it.
+The historical 2026-09-25 cleanup remains preserved as evidence: Branch Hygiene job `108131226210` reported `BRANCH_HYGIENE deleted=40 already_absent=0`. Later work created new short-lived branches, which are reconciled below. The current workflow reports existing refs; it does not recreate absent refs.
 
 ## Classification rules
 

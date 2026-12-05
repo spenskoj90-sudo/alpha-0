@@ -9,17 +9,17 @@ This ACTIVE ledger includes dated September classifications **but is not a live 
 
 ## Durable cleanup model
 
-Branch state is decided from live GitHub refs, exact PR metadata and semantic reconciliation evidence. This document is the reviewed cleanup ledger consumed by the protected-main Branch Hygiene workflow; it is not a substitute for live enumeration.
+Branch state is decided from live GitHub refs, exact PR metadata and semantic reconciliation evidence. This document records historical cleanup classifications; it is not consumed as deletion authority and is not a substitute for live enumeration.
 
-The workflow now runs after **every push to protected `main`**. It may delete only:
+The workflow is configured for **every push to protected `main`** and manual dispatch; GitHub event and token rules still govern whether a run starts, and the job only accepts the `main` ref. It uses read-only permissions, reports live refs as `REVIEW_REQUIRED`, and deletes nothing. An authorized operator may consider a branch for cleanup only after current evidence establishes one of these classifications:
 
 - `MERGED_EXACT` — the live branch tip still equals the exact head SHA of a merged same-repository PR targeting `main`;
 - `PURE_BEHIND` — the live tip is proven to be an ancestor of the exact protected-main SHA;
 - `CONTENT_SUPERSEDED` — useful branch-only content was explicitly reconciled elsewhere and the live tip still equals the reviewed SHA.
 
-The current merge's same-repository PR head is also self-cleaned only after GitHub independently proves merged state, `base=main`, exact PR head, exact merge commit and an unprotected non-`main` ref. Ref mutation, protection, missing reconciliation evidence or any other ambiguity fails closed.
+The workflow does not automatically delete merged PR heads. Before any authorized deletion, independently revalidate the live ref and applicable PR or ancestry evidence; preserve protected refs and stop on any ambiguity or changed ref.
 
-The historical 2026-09-25 cleanup remains preserved as evidence: Branch Hygiene job `108131226210` reported `BRANCH_HYGIENE deleted=40 already_absent=0`. Later work created new short-lived branches, which are reconciled below. Once a listed ref is absent, later runs report it as already absent and never recreate it.
+The historical 2026-09-25 cleanup remains preserved as evidence: Branch Hygiene job `108131226210` reported `BRANCH_HYGIENE deleted=40 already_absent=0`. Later work created new short-lived branches, which are reconciled below. The current workflow reports existing refs; it does not recreate absent refs.
 
 ## Classification rules
 
@@ -73,13 +73,13 @@ Deletion requires full live-tip revalidation. `MERGED_EXACT` additionally requir
 | `docs/project-memory-orchestration-v2-20260929` | `5bda869a57394ecc5123f25a264fa7471e11f37a` | CONTENT_SUPERSEDED | RECONCILED: its branch-only `CHATGPT_PROJECT_MEMORY.md` and `ai-orchestration.v2.json` duplicate the canonical active instruction surfaces merged by PR #398. Keeping a second mutable memory/governance layer would recreate the stale-context problem this cleanup removes |
 
 
-The current PR branch that carries this ledger is intentionally omitted from the table: after merge, the workflow's independent same-repository merge-lineage gate handles that exact head automatically.
+The PR branch that carried this historical ledger was omitted from its table. The current workflow does not automatically delete PR heads.
 
 The older detailed reconciliation history remains preserved in Git history and `BRANCH_DELETION_MANIFEST_2026-09-23.md` as historical evidence; it is not live deletion authority.
 
 ## Reviewed 2026-10-01 dependency reconciliation
 
-The 13 dependency PRs were evaluated from exact patches. Accepted fixes are incorporated by #420/#426; incompatible or unused changes are deliberately rejected for the current RC and retained as historical PR evidence. No useful unique implementation is discarded. This ledger is executable only after #426 passes exact-HEAD CI and is merged; the existing protected-main workflow revalidates every exact live ref and refuses changed/protected refs.
+The 13 dependency PRs were evaluated from exact patches. Accepted fixes are incorporated by #420/#426; incompatible or unused changes are deliberately rejected for the current RC and retained as historical PR evidence. No useful unique implementation is discarded. This historical classification is not executable authority. Revalidate each live ref and applicable evidence before any authorized cleanup; the current workflow only reports the branch inventory.
 
 | Branch | Exact reviewed tip | Classification | Evidence |
 | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ The 13 dependency PRs were evaluated from exact patches. Accepted fixes are inco
 
 ## October 2026 live-ref reconciliation — Block A, 2026-10-24
 
-**Classification evidence:** the nine rows below were reviewed against live refs, PR metadata, and protected main after PR #519. Every listed PR was independently confirmed **merged**, with `base=main`, same repository head, branch name and **exact PR head SHA equal to the listed live branch tip**. The branches were not classified using ahead/behind counts or an old manifest. The Branch Hygiene job must still revalidate remote tips, protection, PR lineage and merge status immediately before any deletion; a changed ref is preserved and the job fails closed.
+**Classification evidence:** the nine rows below were reviewed against live refs, PR metadata, and protected main after PR #519. Every listed PR was independently confirmed **merged**, with `base=main`, same repository head, branch name and **exact PR head SHA equal to the listed live branch tip**. The branches were not classified using ahead/behind counts or an old manifest. An authorized operator must revalidate remote tips, protection, PR lineage and merge status immediately before any deletion; preserve a changed ref. The current Branch Hygiene job does not perform deletion.
 
 | Branch | Exact reviewed tip | Classification | Evidence |
 | --- | --- | --- | --- |
@@ -115,4 +115,4 @@ The 13 dependency PRs were evaluated from exact patches. Accepted fixes are inco
 
 **Explicit holds, NOT cleanup targets:** `feat/companion-knowledge-consumer-v1` at `ad51886eefa6bd223586a257f6ee08904f517db6` has one branch-only commit and added launcher knowledge runtime/test files; semantic reconciliation against the integrated Companion/knowledge implementation is still required, so do not dispose of it. The Dependabot `dependabot/github_actions/actions/download-artifact-8.0.2` branch at `59a37a0eaa5c5b902ffd2f4a74d62086235ee023` belongs to closed, **unmerged**, failing PR #470; a rejected dependency proposal is not a merged exact head. Keep it out of the destructive ledger pending scoped re-evaluation/Owner-approved disposition. Current live inventory and exact SHA outrank this dated record on future passes.
 
-This ledger concerns deletion of fully merged short-lived refs **only**, not files, release tags, branch-protection settings, game execution, signing, publication, production deployment or acceptance claims.
+The October `MERGED_EXACT` table covers fully merged short-lived refs only. Other historical classifications are recorded separately above. None of these records authorizes changes to files, release tags, branch-protection settings, game execution, signing, publication, production deployment or acceptance claims.

@@ -11,7 +11,7 @@ This ACTIVE ledger includes dated September classifications **but is not a live 
 
 Branch state is decided from live GitHub refs, exact PR metadata and semantic reconciliation evidence. This document records historical cleanup classifications; it is not consumed as deletion authority and is not a substitute for live enumeration.
 
-The workflow runs after **every push to protected `main`** and on manual dispatch. It uses read-only permissions, reports live refs as `REVIEW_REQUIRED`, and deletes nothing. An authorized operator may consider a branch for cleanup only after current evidence establishes one of these classifications:
+The workflow is configured for **every push to protected `main`** and manual dispatch; GitHub event and token rules still govern whether a run starts, and the job only accepts the `main` ref. It uses read-only permissions, reports live refs as `REVIEW_REQUIRED`, and deletes nothing. An authorized operator may consider a branch for cleanup only after current evidence establishes one of these classifications:
 
 - `MERGED_EXACT` — the live branch tip still equals the exact head SHA of a merged same-repository PR targeting `main`;
 - `PURE_BEHIND` — the live tip is proven to be an ancestor of the exact protected-main SHA;
@@ -115,4 +115,4 @@ The 13 dependency PRs were evaluated from exact patches. Accepted fixes are inco
 
 **Explicit holds, NOT cleanup targets:** `feat/companion-knowledge-consumer-v1` at `ad51886eefa6bd223586a257f6ee08904f517db6` has one branch-only commit and added launcher knowledge runtime/test files; semantic reconciliation against the integrated Companion/knowledge implementation is still required, so do not dispose of it. The Dependabot `dependabot/github_actions/actions/download-artifact-8.0.2` branch at `59a37a0eaa5c5b902ffd2f4a74d62086235ee023` belongs to closed, **unmerged**, failing PR #470; a rejected dependency proposal is not a merged exact head. Keep it out of the destructive ledger pending scoped re-evaluation/Owner-approved disposition. Current live inventory and exact SHA outrank this dated record on future passes.
 
-This ledger concerns deletion of fully merged short-lived refs **only**, not files, release tags, branch-protection settings, game execution, signing, publication, production deployment or acceptance claims.
+The October `MERGED_EXACT` table covers fully merged short-lived refs only. Other historical classifications are recorded separately above. None of these records authorizes changes to files, release tags, branch-protection settings, game execution, signing, publication, production deployment or acceptance claims.

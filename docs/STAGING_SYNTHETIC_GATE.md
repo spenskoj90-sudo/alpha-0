@@ -5,7 +5,9 @@
 
 A green repository build does not prove that deployed staging surfaces are connected.
 
-For each protected-main push, the `Staging Synthetic Runtime` workflow waits for the exact source SHA on Control Bridge and then verifies:
+The `Staging Synthetic Runtime` workflow checks pushes to protected `main` and can also be started manually. A push whose final commit message contains `[skip render]` skips both staging jobs without creating staging evidence. Reserve this marker for changes that do not need a staging deploy, such as documentation-only edits. A manual run still requires the selected commit to be deployed.
+
+When the check runs, it waits for the exact source SHA on Control Bridge and then verifies:
 
 - Core `/healthz` is UP and reports repository VERSION;
 - authenticated Web root is reachable;
